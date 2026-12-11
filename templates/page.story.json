@@ -1,0 +1,252 @@
+{
+  "sections": {
+    "hero": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-4",
+        "full_width": true,
+        "padding_top": 100,
+        "padding_bottom": 100
+      },
+      "blocks": {
+        "b0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Built by athletes, for athletes.",
+            "heading_size": "h0"
+          }
+        },
+        "b1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Paddle or Padel started on court, not in a boardroom. Every racket and every piece of apparel is shaped by people who play the game, tested in real matches and only released when players would choose it for themselves.</p>"
+          }
+        },
+        "b2": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop the collection",
+            "button_link": "shopify://collections/all",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": true
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "pillars": {
+      "type": "multicolumn",
+      "settings": {
+        "title": "What athlete-built means",
+        "heading_size": "h1",
+        "image_width": "third",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "none",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 56,
+        "padding_bottom": 56
+      },
+      "blocks": {
+        "c0": {
+          "type": "column",
+          "settings": {
+            "title": "Tested in real matches",
+            "text": "<p>Prototypes go to club and competitive players first. If it doesn't hold up through a third set, it doesn't ship.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "c1": {
+          "type": "column",
+          "settings": {
+            "title": "Designed around movement",
+            "text": "<p>Cuts, fabrics and balance points come from how padel is actually played: lunges, wall exits, overheads.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "c2": {
+          "type": "column",
+          "settings": {
+            "title": "Made in small runs",
+            "text": "<p>We make fewer pieces, better. Small runs let us keep quality high and improve every season.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2"
+      ]
+    },
+    "process": {
+      "type": "multicolumn",
+      "settings": {
+        "title": "From court to collection",
+        "heading_size": "h1",
+        "image_width": "third",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 5,
+        "column_alignment": "left",
+        "background_style": "none",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 56,
+        "padding_bottom": 56
+      },
+      "blocks": {
+        "c0": {
+          "type": "column",
+          "settings": {
+            "title": "Play",
+            "text": "<p>Ideas start with what players miss in their gear.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "c1": {
+          "type": "column",
+          "settings": {
+            "title": "Sketch",
+            "text": "<p>Shapes, weights and fits drawn with players in the room.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "c2": {
+          "type": "column",
+          "settings": {
+            "title": "Prototype",
+            "text": "<p>First samples built and worn on court.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "c3": {
+          "type": "column",
+          "settings": {
+            "title": "Test",
+            "text": "<p>Weeks of matches, notes and honest feedback.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "c4": {
+          "type": "column",
+          "settings": {
+            "title": "Release",
+            "text": "<p>Only what players sign off on reaches the shop.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
+    },
+    "quote": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-3",
+        "full_width": true,
+        "padding_top": 72,
+        "padding_bottom": 72
+      },
+      "blocks": {
+        "b0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Made by people who play. For people who play.",
+            "heading_size": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "b0"
+      ]
+    },
+    "cta": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-4",
+        "full_width": true,
+        "padding_top": 80,
+        "padding_bottom": 80
+      },
+      "blocks": {
+        "b0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Play with us",
+            "heading_size": "h1"
+          }
+        },
+        "b1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Join the members club for first access to new drops and invitations to court sessions.</p>"
+          }
+        },
+        "b2": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop now",
+            "button_link": "shopify://collections/all",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": true
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "main",
+    "pillars",
+    "process",
+    "quote",
+    "cta"
+  ]
+}

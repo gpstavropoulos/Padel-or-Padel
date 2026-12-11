@@ -15,3 +15,6 @@ This branch (`theme`) is a Shopify theme built on Shopify's Dawn and restyled to
 
 ## Secrets
 A theme needs no API keys. Never commit keys or `.env` files.
+
+## Our story page
+`templates/page.story.json` is the brand story page. In Shopify: Online Store > Pages > Add page, title it "Our story", and set Theme template to `story`. Then add it to the main menu under Online Store > Navigation. Any text you type into the page itself appears under the hero.
