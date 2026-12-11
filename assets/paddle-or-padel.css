@@ -1,0 +1,16 @@
+/* Paddle or Padel brand layer on top of Dawn.
+   Fonts: Inter Tight (headings) + Inter (body). Colours live in Theme settings > Colors.
+   Schemes: 1 white, 2 soft grey, 3 court blue, 4 black, 5 ball yellow. */
+:root{
+  --font-heading-family:"Inter Tight",Inter,system-ui,sans-serif;
+  --font-heading-weight:700;
+  --font-body-family:Inter,system-ui,sans-serif;
+}
+body{-webkit-font-smoothing:antialiased;letter-spacing:0}
+h1,h2,h3,.h0,.h1,.h2,.h3{letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+.header__heading-link .h2{font-weight:700;letter-spacing:-.01em}
+.button,.shopify-challenge__button,.customer button{font-weight:600;letter-spacing:0;min-height:5rem}
+.card__heading{font-weight:600;letter-spacing:-.01em}
+.price{letter-spacing:0;font-weight:500}
+.announcement-bar__message{letter-spacing:0;font-size:1.3rem}
+.banner__heading{font-weight:700}
