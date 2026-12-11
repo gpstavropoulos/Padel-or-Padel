@@ -18,3 +18,14 @@ A theme needs no API keys. Never commit keys or `.env` files.
 
 ## Our story page
 `templates/page.story.json` is the brand story page. In Shopify: Online Store > Pages > Add page, title it "Our story", and set Theme template to `story`. Then add it to the main menu under Online Store > Navigation. Any text you type into the page itself appears under the hero.
+
+## Homepage sections (match the prototype)
+- **Brand hero** (`sections/pop-hero.liquid`): court-blue hero with the drawn racket. Add a photo under "Hero photo" to replace the drawing.
+- **Brand categories**: three tiles (Rackets, Apparel, Accessories). Set each link to a collection; photos optional.
+- **Featured collection**: pick the collection to show under "New this season".
+- **Brand feature**: the tech section with three figures.
+- **Members club**: newsletter signup.
+- Header shows the PADDLE or PADEL wordmark automatically when no logo image is set.
+
+## Contact page
+Pages > Add page, title "Contact", Theme template `contact`.

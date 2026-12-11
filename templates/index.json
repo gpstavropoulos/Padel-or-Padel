@@ -1,43 +1,54 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "hero": {
+      "type": "pop-hero",
+      "settings": {
+        "heading": "Carbon 01.\nQuiet power.",
+        "text": "Our first round-head racket, built from 18K carbon over a soft EVA core for players who win from the back glass. Made in a run of 900.",
+        "button_1": "Shop Carbon 01",
+        "link_1": "shopify://collections/all",
+        "button_2": "All rackets",
+        "link_2": "shopify://collections/all"
+      }
+    },
+    "categories": {
+      "type": "pop-categories",
+      "settings": {
+        "heading": "Shop by category",
+        "padding_top": 64,
+        "padding_bottom": 32
+      },
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "c1": {
+          "type": "category",
           "settings": {
-            "heading": "Court wear, quietly premium",
-            "heading_size": "h0"
+            "title": "Rackets",
+            "link": "shopify://collections/all",
+            "art": "rackets"
           }
         },
-        "button": {
-          "type": "buttons",
+        "c2": {
+          "type": "category",
           "settings": {
-            "button_label_1": "Shop the collection",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": false,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "title": "Apparel",
+            "link": "shopify://collections/all",
+            "art": "apparel"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "title": "Accessories",
+            "link": "shopify://collections/all",
+            "art": "accessories"
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
-      ],
-      "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
-      }
+        "c1",
+        "c2",
+        "c3"
+      ]
     },
     "featured_collection": {
       "type": "featured-collection",
@@ -67,6 +78,46 @@
         "padding_bottom": 36
       }
     },
+    "feature": {
+      "type": "pop-tech",
+      "settings": {
+        "heading": "Built for the four-wall game",
+        "text": "Every Paddle or Padel frame is laid up by hand in carbon, cured once, then balanced to within two grams of spec. You choose the weight; we match the balance to it.",
+        "button": "Explore Apex 02",
+        "link": "shopify://collections/all",
+        "color_scheme": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 72
+      },
+      "blocks": {
+        "f1": {
+          "type": "figure",
+          "settings": {
+            "value": "\u00b12 g",
+            "label": "weight tolerance"
+          }
+        },
+        "f2": {
+          "type": "figure",
+          "settings": {
+            "value": "38 mm",
+            "label": "regulation profile"
+          }
+        },
+        "f3": {
+          "type": "figure",
+          "settings": {
+            "value": "900",
+            "label": "rackets per run"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3"
+      ]
+    },
     "members": {
       "type": "newsletter",
       "blocks": {
@@ -80,7 +131,7 @@
         "p": {
           "type": "paragraph",
           "settings": {
-            "text": "<p>First access to limited drops and invitations to court sessions in your city.</p>"
+            "text": "<p>First access to limited runs, a free restring each season and invitations to court sessions in your city.</p>"
           }
         },
         "f": {
@@ -100,8 +151,10 @@
     }
   },
   "order": [
-    "image_banner",
+    "hero",
+    "categories",
     "featured_collection",
+    "feature",
     "members"
   ]
 }

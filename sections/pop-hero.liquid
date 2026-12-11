@@ -1,0 +1,49 @@
+{{ 'section-pop.css' | asset_url | stylesheet_tag }}
+<section class="pop-hero{% if section.settings.image != blank %} pop-hero--image{% endif %}">
+  {%- if section.settings.image != blank -%}
+    <div class="pop-hero__media">
+      {{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1100, 1500, 2000, 2400', alt: section.settings.image.alt | escape }}
+    </div>
+  {%- else -%}
+    {% render 'pop-art-lines' %}
+  {%- endif -%}
+  <div class="pop-hero__inner page-width">
+    <div class="pop-hero__copy">
+      {%- if section.settings.heading != blank -%}
+        <h1 class="pop-hero__title">{{ section.settings.heading | escape | newline_to_br }}</h1>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="pop-hero__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+      <div class="pop-ctas">
+        {%- if section.settings.button_1 != blank -%}
+          <a class="pop-btn pop-btn--light" href="{{ section.settings.link_1 | default: routes.all_products_collection_url }}">{{ section.settings.button_1 | escape }}</a>
+        {%- endif -%}
+        {%- if section.settings.button_2 != blank -%}
+          <a class="pop-btn pop-btn--ghost" href="{{ section.settings.link_2 | default: routes.collections_url }}">{{ section.settings.button_2 | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+    {%- if section.settings.image == blank -%}
+      <div class="pop-hero__art">{% render 'pop-art-hero' %}</div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand hero",
+  "tag": "div",
+  "class": "section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Hero photo", "info": "Leave empty to show the drawn racket on court blue. Add the racket-on-court photo here." },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Quiet power.\nBuilt for the glass court." },
+    { "type": "text", "id": "text", "label": "Text", "default": "Padel rackets and court apparel, made in small runs by people who play." },
+    { "type": "text", "id": "button_1", "label": "First button label", "default": "Shop the collection" },
+    { "type": "url", "id": "link_1", "label": "First button link" },
+    { "type": "text", "id": "button_2", "label": "Second button label", "default": "Our story" },
+    { "type": "url", "id": "link_2", "label": "Second button link" }
+  ],
+  "presets": [{ "name": "Brand hero" }]
+}
+{% endschema %}
