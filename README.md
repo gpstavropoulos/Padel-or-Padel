@@ -34,3 +34,9 @@ Pages > Add page, title "Contact", Theme template `contact`.
 - Category tiles have a "Coming soon" checkbox (greys the tile, removes the link). Rackets and Accessories are on.
 - Hero and feature sections have a "Badge" field, currently "Coming soon".
 - Tag any product `coming-soon` in Shopify: its card turns grey with a Coming soon label and Add to cart becomes a disabled "Coming soon" button. Remove the tag to start selling.
+
+## The Paddle Show page
+`templates/page.show.json` (section `pop-show`). In Shopify: Pages > Add page, title "The Paddle Show", template `show`, then add it to the main menu.
+- With no episodes it shows "First episode coming soon".
+- Add an Episode block per episode: upload a video, paste a YouTube/Vimeo link, or add a thumbnail plus a TikTok/Instagram link.
+- Every episode is labelled "AI-generated".

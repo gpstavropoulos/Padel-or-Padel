@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "show": {
+      "type": "pop-show",
+      "settings": {
+        "instagram": "https://www.instagram.com/paddleorpadel/",
+        "cta_link": "shopify://collections/all"
+      }
+    }
+  },
+  "order": [
+    "show"
+  ]
+}
