@@ -49,3 +49,22 @@
  .pop-cat{aspect-ratio:16/10}
  .pop-wordmark{font-size:1.6rem}
 }
+/* keep the header solid white and above page sections while scrolling */
+.section-header,.shopify-section-header-sticky,.header-wrapper{background:#fff!important}
+.section-header{z-index:50!important}
+.header-wrapper .header__heading-link,.header-wrapper .header__menu-item,.header-wrapper .header__icon{color:#0c0c0d}
+.pop-hero,.pop-cat,.pop-tech__pic{isolation:isolate}
+/* coming soon */
+.pop-badge{display:inline-flex;align-items:center;gap:.8rem;font:600 1.3rem/1 Inter,sans-serif;background:#fff;color:#0c0c0d;border-radius:99px;padding:.7rem 1.4rem;margin-bottom:2rem}
+.pop-badge::before{content:"";width:.8rem;height:.8rem;border-radius:50%;background:#dcf146;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.pop-cat--soon{cursor:default}
+.pop-cat--soon svg,.pop-cat--soon img{filter:grayscale(1) brightness(.75)}
+.pop-cat__soon{position:absolute;inset:0;display:grid;place-items:center;z-index:1}
+.pop-cat__soon .pop-badge{margin:0;font-size:1.5rem;padding:1rem 1.8rem}
+.pop-cat--soon .pop-cat__label small{border:0;opacity:.8}
+.pop-tech__pic{position:relative}
+.pop-tech__pic .pop-badge{position:absolute;top:1.6rem;left:1.6rem;margin:0;z-index:1}
+.pop-soon .card__inner{filter:grayscale(1);opacity:.6}
+.pop-soon .card__inner::after{content:"Coming soon";position:absolute;inset:auto auto 1.2rem 1.2rem;z-index:3;background:#fff;color:#0c0c0d;font:600 1.2rem/1 Inter,sans-serif;padding:.6rem 1.1rem;border-radius:99px}
+.pop-soon .price{opacity:.5}
+.pop-soon-btn[disabled]{opacity:1;background:#e2e2de;color:#5d5d62;border-color:#e2e2de;cursor:not-allowed}

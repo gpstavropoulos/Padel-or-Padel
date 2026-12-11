@@ -29,3 +29,8 @@ A theme needs no API keys. Never commit keys or `.env` files.
 
 ## Contact page
 Pages > Add page, title "Contact", Theme template `contact`.
+
+## Coming soon
+- Category tiles have a "Coming soon" checkbox (greys the tile, removes the link). Rackets and Accessories are on.
+- Hero and feature sections have a "Badge" field, currently "Coming soon".
+- Tag any product `coming-soon` in Shopify: its card turns grey with a Coming soon label and Add to cart becomes a disabled "Coming soon" button. Remove the tag to start selling.

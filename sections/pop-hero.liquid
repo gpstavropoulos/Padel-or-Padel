@@ -9,6 +9,7 @@
   {%- endif -%}
   <div class="pop-hero__inner page-width">
     <div class="pop-hero__copy">
+      {%- if section.settings.badge != blank -%}<span class="pop-badge">{{ section.settings.badge | escape }}</span>{%- endif -%}
       {%- if section.settings.heading != blank -%}
         <h1 class="pop-hero__title">{{ section.settings.heading | escape | newline_to_br }}</h1>
       {%- endif -%}
@@ -37,6 +38,7 @@
   "class": "section",
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Hero photo", "info": "Leave empty to show the drawn racket on court blue. Add the racket-on-court photo here." },
+    { "type": "text", "id": "badge", "label": "Badge", "info": "Small label above the heading, for example Coming soon. Leave empty to hide." },
     { "type": "textarea", "id": "heading", "label": "Heading", "default": "Quiet power.\nBuilt for the glass court." },
     { "type": "text", "id": "text", "label": "Text", "default": "Padel rackets and court apparel, made in small runs by people who play." },
     { "type": "text", "id": "button_1", "label": "First button label", "default": "Shop the collection" },
