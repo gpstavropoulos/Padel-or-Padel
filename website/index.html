@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paddle or Padel store</title>
-<meta name="claude:search" content="A clickable prototype of a luxury padel e-commerce store selling carbon rackets, court apparel and accessories. Browse a homepage, shop grid with filters, product pages with colourways and sizes, and a slide-out shopping bag. Minimal premium look in white, black and court blue, in the style of high-end sportswear and Shopify concept themes.">
+<meta name="claude:search" content="A clickable prototype of a luxury padel e-commerce store selling carbon rackets, court apparel and accessories. Browse a homepage, shop grid with filters, product pages with colourways and sizes, a brand story page, and a slide-out shopping bag. Minimal premium look in white, black and court blue, in the style of high-end sportswear and Shopify concept themes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -91,6 +91,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .club{background:var(--ink);color:var(--bg)}
 .club .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
 .club h2{font-size:clamp(30px,3.6vw,46px)}
+.st-hero{background:#0c0c0d;color:#f2f2f0}
+.st-hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(48px,7vw,104px)}
+.st-hero h1{font-size:clamp(44px,6vw,84px)}
+.st-hero p{font-size:18px;color:#b9b9be;max-width:32em;margin:22px 0 0}
+.st-hero svg{width:100%;height:auto}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.pillars svg{width:44px;height:44px;margin-bottom:14px}
+.pillars h3{font-size:22px;margin-bottom:8px}
+.pillars p{margin:0;color:var(--mute)}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink)}
+.steps li{padding:18px 16px 0 0;position:relative}
+.steps li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.steps li:last-child::before{background:var(--ball);border-color:#0c0c0d}
+.steps b{display:block;font:600 19px/1.2 "Inter Tight",sans-serif;margin-bottom:6px}
+.steps span{font-size:15px;color:var(--mute)}
+.quote{background:var(--court);color:#fff}
+.quote p{font:600 clamp(30px,4.4vw,60px)/1.08 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0;max-width:18em;text-wrap:balance}
+@media(max-width:760px){.st-hero .wrap,.pillars{grid-template-columns:1fr}.steps{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--ink);margin-left:6px}.steps li{padding:0 0 22px 22px}.steps li::before{top:2px;left:-7px}}
 .club p{color:color-mix(in srgb,var(--bg) 70%,var(--ink));margin:14px 0 0}
 .join{display:flex;gap:10px;flex-wrap:wrap}
 .join input{flex:1 1 220px;min-height:50px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--bg) 40%,var(--ink));background:transparent;color:var(--bg);padding:0 22px;font-size:16px}
@@ -164,9 +182,9 @@ details p{margin:0 0 16px;color:var(--mute)}
 .df{padding:18px 24px 24px;border-top:1px solid var(--line);display:grid;gap:12px}
 .row{display:flex;justify-content:space-between;font-size:15px}
 .row.tot{font-weight:600;font-size:17px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;font-size:14px;transition:transform .3s;z-index:50;white-space:nowrap}
-.toast.show{transform:translate(-50%,0)}
-@media(max-width:900px){.nav{display:none}.top .wrap{justify-content:space-between}.rail{grid-auto-columns:minmax(240px,44%)}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;font-size:14px;transition:transform .3s;z-index:50;white-space:nowrap;visibility:hidden}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+@media(max-width:900px){.top .wrap{justify-content:space-between;flex-wrap:wrap;height:auto;padding-block:10px 0;row-gap:0}.nav{order:3;width:100%;margin:0;gap:22px;overflow-x:auto;scrollbar-width:none}.nav a{flex:none}.bar{position:static}.rail{grid-auto-columns:minmax(240px,44%)}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:32px 40px}.hero .art{order:-1}.hero .art svg{width:min(78%,360px)}.tech,.club .wrap,.pdp{grid-template-columns:1fr}.stage{position:static}.cats{grid-template-columns:1fr;}.cat{aspect-ratio:16/10}}
 @media(max-width:600px){.rail{grid-auto-columns:72%}.figs b{font-size:26px}.foot{grid-template-columns:1fr 1fr}}
 </style>
@@ -175,7 +193,7 @@ details p{margin:0 0 16px;color:var(--mute)}
 <div class="promo">Complimentary express shipping on orders over $250 · Free racket restring for members</div>
 <header class="top"><div class="wrap">
   <a class="logo" href="#home" aria-label="Paddle or Padel home"><svg viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="1" width="24" height="16" rx="2"/><path d="M13 1v16M1 9h5M20 9h5"/></svg>PADDLE<span class="or">or</span>PADEL</a>
-  <nav class="nav" id="nav"><a href="#rackets">Rackets</a><a href="#apparel">Apparel</a><a href="#accessories">Accessories</a><a href="#shop">Shop all</a></nav>
+  <nav class="nav" id="nav"><a href="#rackets">Rackets</a><a href="#apparel">Apparel</a><a href="#accessories">Accessories</a><a href="#shop">Shop all</a><a href="#story">Our story</a></nav>
   <button class="bagbtn" id="bagbtn" aria-label="Open bag">Bag <b id="count">0</b></button>
 </div></header>
 <main id="main"></main>
@@ -184,7 +202,7 @@ details p{margin:0 0 16px;color:var(--mute)}
     <div><a class="logo" href="#home" style="color:var(--ink)"><svg viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="1" width="24" height="16" rx="2"/><path d="M13 1v16M1 9h5M20 9h5"/></svg>PADDLE<span class="or">or</span>PADEL</a><p class="note" style="max-width:26em">Padel rackets and court apparel, made in small runs. Sample products and prices for this prototype.</p></div>
     <div><h4>Shop</h4><a href="#rackets">Rackets</a><a href="#apparel">Apparel</a><a href="#accessories">Accessories</a></div>
     <div><h4>Help</h4><a href="#home">Shipping and returns</a><a href="#home">Racket fitting</a><a href="#home">Care guide</a></div>
-    <div><h4>Brand</h4><a href="#home">Our courts</a><a href="#home">Members club</a><a href="#home">Contact</a></div>
+    <div><h4>Brand</h4><a href="#story">Our story</a><a href="#home">Members club</a><a href="#home">Contact</a></div>
   </div>
   <p class="note" style="margin-top:40px">© 2026 Paddle or Padel. Prototype storefront, checkout is not live.</p>
 </div></footer>
@@ -268,6 +286,26 @@ function home(){
   <section class="club band"><div class="wrap"><div><h2>Join the members club</h2><p>First access to limited runs, a free restring each season and invitations to court sessions in your city.</p></div>
    <form class="join" id="join"><input id="email" type="email" required placeholder="Email address" aria-label="Email address"><button class="btn" type="submit">Join</button><p class="note" id="joined" style="flex-basis:100%;margin:0;color:inherit;opacity:.7">Prototype only: no email is sent or stored.</p></form></div></section>`;
 }
+function story(){
+  const icon=d=>`<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${d}</svg>`;
+  return `<section class="st-hero"><div class="wrap"><div><h1>Built by athletes, for athletes.</h1><p>Paddle or Padel started on court, not in a boardroom. Every racket and every piece of apparel is shaped by people who play the game, tested in real matches and only released when players would choose it for themselves.</p><div class="ctas" style="margin-top:30px"><a class="btn light" href="#shop">Shop the collection</a><a class="btn lghost" href="#rackets">Explore rackets</a></div></div>
+  <svg viewBox="0 0 400 480" aria-hidden="true"><defs><linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c55dc"/><stop offset="1" stop-color="#17339e"/></linearGradient></defs><rect x="20" y="20" width="360" height="440" rx="6" fill="url(#sc)"/><g fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".9"><rect x="40" y="40" width="320" height="400"/><path d="M40 240H360M200 110V370M40 110H360M40 370H360"/></g><path d="M40 240H360" stroke="#fff" stroke-width="6" stroke-dasharray="2 6"/><g fill="#0c0c0d"><circle cx="130" cy="160" r="13"/><circle cx="270" cy="150" r="13"/><circle cx="120" cy="330" r="13"/><circle cx="280" cy="340" r="13"/></g><g fill="#fff"><circle cx="130" cy="160" r="5"/><circle cx="270" cy="150" r="5"/><circle cx="120" cy="330" r="5"/><circle cx="280" cy="340" r="5"/></g><path d="M280 330C240 260 150 230 110 120C104 100 120 70 160 62" fill="none" stroke="#dcf146" stroke-width="3" stroke-dasharray="6 7"/><circle cx="160" cy="62" r="10" fill="#dcf146"/></svg></div></section>
+  <section class="band"><div class="wrap"><div class="head"><h2>What athlete-built means</h2></div><div class="pillars">
+   <div>${icon('<circle cx="22" cy="22" r="18"/><path d="M8 14c8 4 8 12 0 16M36 14c-8 4-8 12 0 16"/>')}<h3>Tested in real matches</h3><p>Prototypes go to club and competitive players first. If it doesn't hold up through a third set, it doesn't ship.</p></div>
+   <div>${icon('<path d="M10 34 34 10M14 10h20v20"/>')}<h3>Designed around movement</h3><p>Cuts, fabrics and balance points come from how padel is actually played: lunges, wall exits, overheads.</p></div>
+   <div>${icon('<rect x="6" y="10" width="32" height="24" rx="2"/><path d="M22 10v24"/>')}<h3>Made in small runs</h3><p>We make fewer pieces, better. Small runs let us keep quality high and improve every season.</p></div>
+  </div></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap"><div class="head"><h2>From court to collection</h2></div><ol class="steps">
+   <li><b>Play</b><span>Ideas start with what players miss in their gear.</span></li>
+   <li><b>Sketch</b><span>Shapes, weights and fits drawn with players in the room.</span></li>
+   <li><b>Prototype</b><span>First samples built and worn on court.</span></li>
+   <li><b>Test</b><span>Weeks of matches, notes and honest feedback.</span></li>
+   <li><b>Release</b><span>Only what players sign off on reaches the shop.</span></li>
+  </ol></div></section>
+  <section class="quote band"><div class="wrap"><p>Made by people who play. For people who play.</p></div></section>
+  <section class="club band"><div class="wrap"><div><h2>Play with us</h2><p>Join the members club for first access to new drops and invitations to court sessions.</p></div><div class="ctas"><a class="btn" style="background:var(--bg);color:var(--ink);border-color:var(--bg)" href="#home">Join the club</a><a class="btn ghost" style="color:var(--bg);border-color:var(--bg)" href="#shop">Shop now</a></div></div></section>
+  <div class="wrap"><p class="note" style="padding-block:16px">Sample story copy for the prototype. Replace with your founders' and athletes' real details.</p></div>`;
+}
 function shop(cat,sort='feat'){
   let list=P.filter(p=>!cat||p.cat===cat);
   if(sort==='lo')list=[...list].sort((a,b)=>a.price-b.price);
@@ -309,6 +347,7 @@ let sortBy='feat';
 function route(){
   const h=location.hash.slice(1)||'home';let html,navOn='';
   if(h.startsWith('p-')){const p=P.find(x=>x.id===h.slice(2));html=p?pdp(p):home();navOn=p?p.cat:''}
+  else if(h==='story'){html=story();navOn='story'}
   else if(h==='shop'||CAT[h]){html=shop(CAT[h]?h:'',sortBy);navOn=h}
   else html=home();
   $('main').innerHTML=html;
