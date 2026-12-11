@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paddle or Padel store</title>
+<meta name="claude:search" content="A clickable prototype of a luxury padel e-commerce store selling carbon rackets, court apparel and accessories. Browse a homepage, shop grid with filters, product pages with colourways and sizes, and a slide-out shopping bag. Minimal premium look in white, black and court blue, in the style of high-end sportswear and Shopify concept themes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a hushed, confident luxury sportswear storefront
+   IDEA   the padel court itself: blue turf, white lines, glass walls; products shown like objects in a gallery
+   PICTURE a large hand-drawn carbon racket and ball on a full-bleed court-blue field with court lines
+   COLOUR  white / near-black, court blue #1d3fbf dominant field, ball yellow #dcf146 as the one sharp accent
+   TYPE    Inter Tight 600-700 display, Inter text
+   LAYOUT  hero is racket full-bleed with title in the lower-left corner; grids of quiet grey product tiles; phone stacks title, racket, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0d);--ink:light-dark(#0c0c0d,#f2f2f0);--soft:light-dark(#f2f2f0,#17171a);--line:light-dark(#e2e2de,#2a2a2e);--mute:light-dark(#5d5d62,#a2a2a8);--court:#1d3fbf;--court2:#2c55dc;--ball:#dcf146}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--court2);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(36px,6vw,88px)}
+.note{font-size:13px;color:var(--mute)}
+/* nav */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:baseline;gap:0;text-decoration:none;font:700 19px/1 "Inter Tight",sans-serif;letter-spacing:-.01em}
+.logo .or{font-weight:500;font-size:.72em;opacity:.55;margin:0 .14em}
+.logo svg{width:26px;height:18px;margin-right:9px;align-self:center}
+.nav{display:flex;gap:26px;margin-inline:auto}
+.nav a{text-decoration:none;font-size:15px;font-weight:500;padding:8px 0;border-bottom:1.5px solid transparent}
+.nav a:hover,.nav a.on{border-color:currentColor}
+.bagbtn{display:flex;align-items:center;gap:8px;border:0;background:none;height:44px;padding:0 4px;font-weight:500}
+.bagbtn b{display:grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--ink);color:var(--bg);font-size:12px;padding:0 6px}
+.promo{background:var(--ink);color:var(--bg);text-align:center;font-size:13px;padding:9px 16px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 28px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;transition:opacity .2s}
+.btn:hover{opacity:.85}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.light{background:#fff;color:#0c0c0d;border-color:#fff}
+.btn.lghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn.full{width:100%}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--court) 0%,#17339e 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:end;min-height:min(86svh,760px);padding-block:48px}
+.hero svg.lines{position:absolute;inset:0;width:100%;height:100%}
+.hero .copy{position:relative;z-index:2;padding-bottom:12px}
+.hero h1{font-size:clamp(44px,6.4vw,88px);font-weight:700}
+.hero p{font-size:18px;max-width:30em;color:rgba(255,255,255,.86);margin:20px 0 28px}
+.hero .art{position:relative;z-index:1;align-self:stretch;display:grid;place-items:center}
+.hero .art svg{width:min(100%,560px);height:auto;max-height:680px;filter:drop-shadow(0 40px 40px rgba(5,15,60,.45))}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+@media (prefers-reduced-motion:no-preference){.hero .art .rk{animation:float 7s ease-in-out infinite;transform-origin:50% 60%}@keyframes float{50%{transform:translateY(-12px) rotate(1deg)}}}
+/* sections */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.head h2{font-size:clamp(30px,3.6vw,46px)}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cat{position:relative;display:block;aspect-ratio:4/5;border-radius:6px;overflow:hidden;text-decoration:none;color:#fff}
+.cat svg{position:absolute;inset:0;width:100%;height:100%}
+.cat span{position:absolute;left:24px;bottom:22px;right:24px;display:flex;justify-content:space-between;align-items:end;font:600 26px/1.1 "Inter Tight",sans-serif}
+.cat small{font:500 14px Inter,sans-serif;border-bottom:1px solid}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,calc((100% - 36px)/4));gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:18px}
+.card{display:block;text-decoration:none}
+.card .img{position:relative;background:var(--soft);aspect-ratio:1/1.12;border-radius:6px;display:grid;place-items:center;overflow:hidden}
+.card .img svg{width:78%;height:86%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .img svg{transform:scale(1.04)}
+.tag{position:absolute;top:14px;left:14px;font-size:12px;font-weight:600;background:var(--bg);padding:5px 10px;border-radius:99px}
+.tag i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ball);margin-right:6px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.card .meta{display:flex;justify-content:space-between;gap:12px;padding:14px 2px 0}
+.card h3{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.card p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.price{white-space:nowrap;font-weight:500}
+.tech{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.tech .pic{background:#0c0c0d;border-radius:6px;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
+.tech .pic svg{width:100%;height:100%}
+.tech h2{font-size:clamp(32px,4vw,52px);margin-bottom:18px}
+.tech p{color:var(--mute);max-width:34em;margin:0 0 28px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.figs div{padding:20px 12px 0 0}
+.figs b{display:block;font:600 clamp(28px,3vw,40px)/1 "Inter Tight",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.club{background:var(--ink);color:var(--bg)}
+.club .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.club h2{font-size:clamp(30px,3.6vw,46px)}
+.club p{color:color-mix(in srgb,var(--bg) 70%,var(--ink));margin:14px 0 0}
+.join{display:flex;gap:10px;flex-wrap:wrap}
+.join input{flex:1 1 220px;min-height:50px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--bg) 40%,var(--ink));background:transparent;color:var(--bg);padding:0 22px;font-size:16px}
+.join .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+footer{border-top:1px solid var(--line);font-size:14px}
+.foot{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:24px}
+.foot h4{margin:0 0 12px;font-size:14px}
+.foot a{display:block;text-decoration:none;color:var(--mute);padding:4px 0}
+.foot a:hover{color:var(--ink)}
+/* shop */
+.shophead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding-block:36px 20px}
+.shophead h1{font-size:clamp(34px,4vw,52px)}
+.bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;border-block:1px solid var(--line);padding-block:12px;margin-bottom:24px;position:sticky;top:64px;background:var(--bg);z-index:5}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:none;font-size:14px;font-weight:500}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{font:inherit;font-size:15px;min-height:40px;border:1px solid var(--line);border-radius:99px;padding:0 14px;background:var(--bg);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:28px 12px;padding-bottom:72px}
+/* product */
+.pdp{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);padding-block:28px 72px;align-items:start}
+.crumb{font-size:14px;color:var(--mute);padding-top:20px}
+.crumb a{color:var(--mute)}
+.stage{background:var(--soft);border-radius:6px;aspect-ratio:1/1;display:grid;place-items:center;position:sticky;top:84px}
+.stage svg{width:72%;height:84%}
+.buy h1{font-size:clamp(32px,3.4vw,44px)}
+.buy .sub{color:var(--mute);margin:6px 0 14px}
+.buy .price{font-size:20px}
+.lbl{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin:28px 0 10px}
+.lbl span{font-weight:400;color:var(--mute)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);padding:4px;background:var(--bg)}
+.sw button i{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.sw button.on{border:2px solid var(--ink)}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.sizes button{min-height:48px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-weight:500;white-space:nowrap}
+.sizes button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.add{margin-top:28px;display:grid;gap:10px}
+.err{color:#c4321c;font-size:14px;min-height:1.4em;margin:6px 0 0}
+.perks{list-style:none;padding:0;margin:22px 0;font-size:14px;color:var(--mute);display:grid;gap:6px}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:56px;font-weight:600}
+summary::after{content:"+";font-size:22px;font-weight:400}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 16px;color:var(--mute)}
+.spec{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:16px}
+.spec td{padding:9px 0;border-bottom:1px solid var(--line)}
+.spec td:last-child{text-align:right;color:var(--mute)}
+/* bag drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--bg);z-index:41;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+.open .scrim{opacity:1;pointer-events:auto}
+.open .drawer{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:22px}
+.x{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1}
+.ship{padding:14px 24px;font-size:14px;border-bottom:1px solid var(--line)}
+.meter{height:4px;border-radius:2px;background:var(--line);margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--court2);transition:width .4s}
+.items{flex:1;overflow-y:auto;padding:8px 24px}
+.line{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.line .th{background:var(--soft);border-radius:4px;aspect-ratio:1;display:grid;place-items:center}
+.line .th svg{width:80%;height:84%}
+.line h3{font-size:16px}
+.line p{margin:2px 0 8px;font-size:14px;color:var(--mute)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px}
+.qty button{width:36px;height:36px;border:0;background:none;font-size:17px}
+.qty span{min-width:22px;text-align:center;font-size:14px}
+.rm{border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline;padding:8px 0;display:block;margin-left:auto}
+.empty{padding:48px 0;text-align:center;color:var(--mute)}
+.df{padding:18px 24px 24px;border-top:1px solid var(--line);display:grid;gap:12px}
+.row{display:flex;justify-content:space-between;font-size:15px}
+.row.tot{font-weight:600;font-size:17px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;font-size:14px;transition:transform .3s;z-index:50;white-space:nowrap}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){.nav{display:none}.top .wrap{justify-content:space-between}.rail{grid-auto-columns:minmax(240px,44%)}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:32px 40px}.hero .art{order:-1}.hero .art svg{width:min(78%,360px)}.tech,.club .wrap,.pdp{grid-template-columns:1fr}.stage{position:static}.cats{grid-template-columns:1fr;}.cat{aspect-ratio:16/10}}
+@media(max-width:600px){.rail{grid-auto-columns:72%}.figs b{font-size:26px}.foot{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="promo">Complimentary express shipping on orders over $250 · Free racket restring for members</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home" aria-label="Paddle or Padel home"><svg viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="1" width="24" height="16" rx="2"/><path d="M13 1v16M1 9h5M20 9h5"/></svg>PADDLE<span class="or">or</span>PADEL</a>
+  <nav class="nav" id="nav"><a href="#rackets">Rackets</a><a href="#apparel">Apparel</a><a href="#accessories">Accessories</a><a href="#shop">Shop all</a></nav>
+  <button class="bagbtn" id="bagbtn" aria-label="Open bag">Bag <b id="count">0</b></button>
+</div></header>
+<main id="main"></main>
+<footer><div class="wrap band">
+  <div class="foot">
+    <div><a class="logo" href="#home" style="color:var(--ink)"><svg viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="1" width="24" height="16" rx="2"/><path d="M13 1v16M1 9h5M20 9h5"/></svg>PADDLE<span class="or">or</span>PADEL</a><p class="note" style="max-width:26em">Padel rackets and court apparel, made in small runs. Sample products and prices for this prototype.</p></div>
+    <div><h4>Shop</h4><a href="#rackets">Rackets</a><a href="#apparel">Apparel</a><a href="#accessories">Accessories</a></div>
+    <div><h4>Help</h4><a href="#home">Shipping and returns</a><a href="#home">Racket fitting</a><a href="#home">Care guide</a></div>
+    <div><h4>Brand</h4><a href="#home">Our courts</a><a href="#home">Members club</a><a href="#home">Contact</a></div>
+  </div>
+  <p class="note" style="margin-top:40px">© 2026 Paddle or Padel. Prototype storefront, checkout is not live.</p>
+</div></footer>
+<div id="bag"><div class="scrim" id="scrim"></div>
+<aside class="drawer" aria-label="Shopping bag">
+  <div class="dh"><h2>Your bag</h2><button class="x" id="close" aria-label="Close bag">×</button></div>
+  <div class="ship" id="ship"></div>
+  <div class="items" id="items"></div>
+  <div class="df" id="df"></div>
+</aside></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const P=[
+ {id:'carbon-01',cat:'rackets',name:'Carbon 01',sub:'Round head · Control',price:690,tag:'New',kind:'racket',shape:'round',colors:[['Onyx','#17171a','#cfcfc8'],['Court','#1d3fbf','#e9edf9'],['Bone','#e7e2d8','#17171a']],sizes:['355 g','365 g','375 g'],desc:'A round head with a low balance point for players who build points from the back glass. 18K carbon faces over a soft EVA core give a long, quiet sweet spot.',specs:[['Shape','Round'],['Balance','Low · 255 mm'],['Face','18K carbon'],['Core','Soft EVA'],['Profile','38 mm']]},
+ {id:'apex-02',cat:'rackets',name:'Apex 02',sub:'Diamond head · Power',price:890,tag:'Limited',kind:'racket',shape:'diamond',colors:[['Graphite','#26262b','#dcf146'],['Ivory','#efece4','#1d3fbf']],sizes:['360 g','370 g'],desc:'Head-heavy diamond frame for the smash and the bandeja. Raw 24K carbon weave, finished by hand and numbered on the throat.',specs:[['Shape','Diamond'],['Balance','High · 270 mm'],['Face','24K raw carbon'],['Core','Hard EVA'],['Profile','38 mm']]},
+ {id:'vela-03',cat:'rackets',name:'Vela 03',sub:'Teardrop · All-court',price:540,kind:'racket',shape:'tear',colors:[['Glass','#dfe6ee','#17171a'],['Onyx','#17171a','#1d3fbf']],sizes:['350 g','360 g','370 g'],desc:'The in-between racket. Teardrop head, mid balance and a 3D-textured face that adds bite on slice serves.',specs:[['Shape','Teardrop'],['Balance','Mid · 262 mm'],['Face','12K carbon, 3D texture'],['Core','Multi-density EVA'],['Profile','38 mm']]},
+ {id:'polo',cat:'apparel',name:'Court Polo',sub:'Pima cotton piqué',price:145,tag:'New',kind:'polo',colors:[['White','#f4f4f2'],['Black','#18181b'],['Court','#1d3fbf']],sizes:['XS','S','M','L','XL'],desc:'Knitted from long-staple Pima with a touch of elastane so it moves on the overhead. Flat-knit collar, mother-of-pearl buttons.',specs:[['Fabric','94% Pima cotton, 6% elastane'],['Fit','Tailored'],['Care','Cold wash']]},
+ {id:'skort',cat:'apparel',name:'Pleated Skort',sub:'Four-way stretch',price:160,kind:'skirt',colors:[['White','#f4f4f2'],['Black','#18181b'],['Sand','#d9cfbf']],sizes:['XS','S','M','L'],desc:'Knife pleats that hold their line all match, with an inner short and a ball pocket on each leg.',specs:[['Fabric','Recycled polyamide stretch'],['Inner','Built-in short, ball pockets'],['Care','Cold wash']]},
+ {id:'short',cat:'apparel',name:'Match Short',sub:'7 inch · Lightweight',price:120,kind:'shorts',colors:[['Black','#18181b'],['Navy','#1b2340'],['Stone','#bdb8ad']],sizes:['S','M','L','XL'],desc:'A clean 7 inch short in a dry-touch weave, with deep pockets that keep two balls out of the way.',specs:[['Fabric','Recycled polyester, dry touch'],['Inseam','7 in'],['Care','Cold wash']]},
+ {id:'jacket',cat:'apparel',name:'Glass Wall Jacket',sub:'Double-knit track jacket',price:320,tag:'New',kind:'jacket',colors:[['Black','#18181b'],['Court','#1d3fbf'],['Ecru','#ece6da']],sizes:['XS','S','M','L','XL'],desc:'A structured double-knit for the walk to court and the warm-up. Two-way zip, bonded seams and a high collar.',specs:[['Fabric','Double-knit cotton blend'],['Fit','Relaxed'],['Care','Cold wash, dry flat']]},
+ {id:'crew',cat:'apparel',name:'Merino Crew',sub:'Long sleeve base layer',price:210,kind:'crew',colors:[['Ecru','#ece6da'],['Charcoal','#333338']],sizes:['S','M','L','XL'],desc:'Superfine merino for cold evening sessions under the lights. Regulates heat and resists odour.',specs:[['Fabric','100% superfine merino'],['Fit','Slim'],['Care','Hand wash']]},
+ {id:'bag',cat:'accessories',name:'Weekender Racket Bag',sub:'Holds three rackets',price:380,kind:'bag',colors:[['Black','#1a1a1d'],['Ivory','#ece8df']],sizes:['One size'],desc:'Waxed canvas with a thermal racket compartment, a ventilated shoe pocket and leather handles.',specs:[['Material','Waxed canvas, full-grain leather'],['Capacity','3 rackets, 1 pair shoes'],['Size','64 × 32 × 30 cm']]},
+ {id:'balls',cat:'accessories',name:'Tournament Balls',sub:'Tube of three',price:18,kind:'tube',colors:[['Optic','#dcf146']],sizes:['1 tube','4 tubes'],desc:'Pressurised balls with a consistent bounce off the glass. Approved for club and tournament play.',specs:[['Count','3 balls'],['Pressure','Pressurised'],['Use','Indoor and outdoor']]},
+ {id:'cap',cat:'accessories',name:'Court Cap',sub:'Six panel, perforated',price:55,kind:'cap',colors:[['White','#f4f4f2'],['Black','#18181b'],['Court','#1d3fbf']],sizes:['One size'],desc:'A soft unstructured cap with laser perforations and a sweat-wicking band.',specs:[['Fabric','Recycled nylon'],['Fit','Adjustable strap']]}
+];
+const CAT={rackets:'Rackets',apparel:'Apparel',accessories:'Accessories'};
+let uid=0;
+const fmt=n=>'$'+n.toLocaleString('en-US');
+const dark=c=>{const n=parseInt(c.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000<128};
+const shapes={round:'M100 18C150 18 180 62 180 112C180 166 146 206 100 206C54 206 20 166 20 112C20 62 50 18 100 18Z',tear:'M100 14C156 14 182 58 180 104C178 156 140 204 100 210C60 204 22 156 20 104C18 58 44 14 100 14Z',diamond:'M100 12C160 12 184 44 182 88C180 140 136 198 100 214C64 198 20 140 18 88C16 44 40 12 100 12Z'};
+function racket(shape,c,a){
+  const i=++uid,d=shapes[shape]||shapes.round;let holes='';
+  for(let y=46,r=0;y<=186;y+=13,r++)for(let x=34+(r%2?7:0);x<=166;x+=14)holes+=`<use href="#h${i}" x="${x}" y="${y}"/>`;
+  return `<svg viewBox="0 0 200 410" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".82"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="#000" stop-opacity=".9"/></linearGradient><clipPath id="c${i}"><path d="${d}" transform="translate(100 112) scale(.84) translate(-100 -112)"/></clipPath><circle id="h${i}" r="3.3" fill="#000" fill-opacity=".55"/><pattern id="w${i}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="10" height="10" fill="#141416"/><rect width="10" height="3" fill="#2b2b30"/></pattern></defs>
+  <g class="rk"><path d="M80 196L93 266M120 196L107 266" stroke="${c}" stroke-width="14" stroke-linecap="round"/><path d="M80 196L93 266M120 196L107 266" stroke="#000" stroke-opacity=".25" stroke-width="5" stroke-linecap="round" transform="translate(3 0)"/>
+  <path d="${d}" fill="url(#g${i})" stroke="${a}" stroke-width="3"/><path d="${d}" fill="${c}" transform="translate(100 112) scale(.84) translate(-100 -112)"/><path d="${d}" fill="#fff" fill-opacity="${dark(c)?.06:.25}" transform="translate(100 112) scale(.84) translate(-100 -112)"/>
+  <g clip-path="url(#c${i})">${holes}<rect x="100" y="0" width="100" height="230" fill="#000" fill-opacity=".1"/></g>
+  <path d="M38 70C50 40 72 28 98 26" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+  <g fill="none" stroke="${a}" stroke-width="2.4" transform="translate(84 186)"><rect width="32" height="20" rx="2"/><path d="M16 0v20"/></g>
+  <rect x="87" y="262" width="26" height="128" rx="7" fill="url(#w${i})"/><rect x="100" y="262" width="13" height="128" rx="0" fill="#000" fill-opacity=".25"/><rect x="85" y="384" width="30" height="14" rx="5" fill="${a}"/><rect x="85" y="258" width="30" height="8" rx="3" fill="${a}"/></g></svg>`;
+}
+const G={
+ polo:'M62 30L84 22C90 32 110 32 116 22L138 30L176 58L160 92L142 82L144 198L56 198L58 82L40 92L24 58Z',
+ crew:'M64 30L84 24C90 36 110 36 116 24L136 30L168 60L184 172L162 176L146 96L144 198L56 198L54 96L38 176L16 172L32 60Z',
+ skirt:'M62 52L138 52L172 176C130 186 70 186 28 176Z',
+ shorts:'M56 40L144 40L158 176L108 176L100 102L92 176L42 176Z',
+ bag:'M24 110C24 88 40 80 60 80L140 80C160 80 176 88 176 110L176 168C176 182 168 188 154 188L46 188C32 188 24 182 24 168Z',
+ cap:'M40 140C40 74 160 74 160 140Z'
+};
+function garment(kind,c){
+  const i=++uid,k=kind==='jacket'?'crew':kind,d=G[k],ln=dark(c)?'rgba(255,255,255,.28)':'rgba(0,0,0,.22)';
+  let extra='';
+  if(kind==='polo')extra=`<path d="M84 22L100 48L116 22" fill="none" stroke="${ln}" stroke-width="2.5"/><path d="M100 48V82" stroke="${ln}" stroke-width="2"/><circle cx="100" cy="60" r="2" fill="${ln}"/><circle cx="100" cy="72" r="2" fill="${ln}"/>`;
+  if(kind==='jacket')extra=`<path d="M84 24L84 12L116 12L116 24" fill="${c}" stroke="${ln}" stroke-width="2"/><path d="M100 12V198" stroke="${ln}" stroke-width="2.5"/><path d="M144 150H56" stroke="${ln}" stroke-width="2"/>`;
+  if(kind==='crew')extra=`<path d="M84 24C90 38 110 38 116 24" fill="none" stroke="${ln}" stroke-width="3"/>`;
+  if(kind==='skirt')extra=`<rect x="60" y="38" width="80" height="16" rx="2" fill="${c}" stroke="${ln}" stroke-width="2"/>`+[0,1,2,3,4,5].map(j=>`<path d="M${72+j*11.2} 56L${48+j*21} 180" stroke="${ln}" stroke-width="1.5"/>`).join('');
+  if(kind==='shorts')extra=`<path d="M56 54H144M100 40V100" stroke="${ln}" stroke-width="2"/>`;
+  if(kind==='bag')extra=`<path d="M70 80C70 52 130 52 130 80" fill="none" stroke="#6b4a2f" stroke-width="7" stroke-linecap="round"/><path d="M40 96H160" stroke="${ln}" stroke-width="2" stroke-dasharray="4 3"/><rect x="132" y="120" width="34" height="50" rx="8" fill="none" stroke="${ln}" stroke-width="2"/>`;
+  if(kind==='cap')extra=`<path d="M28 140C70 128 170 128 186 152C150 160 60 158 28 140Z" fill="${c}" stroke="${ln}" stroke-width="2"/><path d="M100 80V140M70 88C76 110 78 124 78 140M130 88C124 110 122 124 122 140" stroke="${ln}" stroke-width="1.5" fill="none"/><circle cx="100" cy="80" r="5" fill="${c}" stroke="${ln}" stroke-width="2"/>`;
+  if(kind==='tube')return `<svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="206" rx="46" ry="7" fill="#000" fill-opacity=".1"/><rect x="66" y="20" width="68" height="184" rx="34" fill="#fff" fill-opacity=".35" stroke="#9aa0a6" stroke-width="2"/>${[54,112,170].map(y=>`<circle cx="100" cy="${y}" r="29" fill="${c}"/><path d="M74 ${y-12}C90 ${y-2} 90 ${y+14} 76 ${y+18}M126 ${y-18}C110 ${y-12} 110 ${y+6} 125 ${y+14}" stroke="#fff" stroke-width="3" fill="none"/>`).join('')}<rect x="64" y="14" width="72" height="18" rx="6" fill="#17171a"/><rect x="100" y="20" width="30" height="184" rx="15" fill="#000" fill-opacity=".06"/></svg>`;
+  return `<svg viewBox="0 0 200 220" aria-hidden="true"><defs><clipPath id="k${i}"><path d="${d}"/></clipPath></defs><ellipse cx="100" cy="206" rx="70" ry="8" fill="#000" fill-opacity=".1"/><path d="${d}" fill="${c}" stroke="${ln}" stroke-width="1.5"/><rect x="110" y="0" width="100" height="220" fill="#000" fill-opacity=".07" clip-path="url(#k${i})"/>${extra}</svg>`;
+}
+const art=(p,ci=0)=>{const c=p.colors[ci];return p.kind==='racket'?racket(p.shape,c[1],c[2]):garment(p.kind,c[1])};
+const card=p=>`<a class="card" href="#p-${p.id}"><div class="img">${p.tag?`<span class="tag"><i></i>${p.tag}</span>`:''}${art(p)}</div><div class="meta"><div><h3>${p.name}</h3><p>${p.sub} · ${p.colors.length} colour${p.colors.length>1?'s':''}</p></div><span class="price">${fmt(p.price)}</span></div></a>`;
+const catArt=(bg,inner)=>`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="${bg}"/><g fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"><path d="M40 0V500M360 0V500M0 330H400M200 330V500"/></g>${inner}<rect y="330" width="400" height="170" fill="url(#fade)"/><defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity="0"/><stop offset="1" stop-opacity=".45"/></linearGradient></defs></svg>`;
+function home(){
+  const r=P[0],feat=P.filter(p=>p.tag||p.cat==='rackets');
+  return `<section class="hero"><svg class="lines" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3"><path d="M330 760L520 300H900L1090 760"/><path d="M425 530H995M710 300V760"/></g><path d="M0 300H1200" stroke="#fff" stroke-opacity=".1" stroke-width="2"/><rect y="0" width="1200" height="300" fill="#fff" fill-opacity=".04"/></svg>
+  <div class="wrap"><div class="copy"><h1>Carbon 01.<br>Quiet power.</h1><p>Our first round-head racket, built from 18K carbon over a soft EVA core for players who win from the back glass. Made in a run of 900.</p><div class="ctas"><a class="btn light" href="#p-carbon-01">Shop Carbon 01</a><a class="btn lghost" href="#rackets">All rackets</a></div></div>
+  <div class="art"><svg viewBox="0 0 420 520" aria-hidden="true"><ellipse cx="236" cy="500" rx="120" ry="12" fill="#000" fill-opacity=".25"/><g transform="translate(120 4) rotate(14 100 205) scale(1.18)">${racket('round','#17171a','#cfcfc8').replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g><g transform="translate(64 380)"><circle r="34" fill="#dcf146"/><path d="M-30 -14C-10 -4 -10 18 -26 22M30 -20C12 -12 12 8 29 16" stroke="#fff" stroke-width="3.5" fill="none"/><circle r="34" fill="url(#bs)"/><defs><radialGradient id="bs" cx=".35" cy=".3"><stop offset=".5" stop-opacity="0"/><stop offset="1" stop-opacity=".28"/></radialGradient></defs></g></svg></div></div></section>
+  <section class="band"><div class="wrap"><div class="head"><h2>Shop by category</h2></div><div class="cats">
+   <a class="cat" href="#rackets">${catArt('#1d3fbf',`<g transform="translate(130 40) rotate(-12 70 140) scale(.72)">${racket('diamond','#26262b','#dcf146').replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`)}<span>Rackets <small>Shop</small></span></a>
+   <a class="cat" href="#apparel">${catArt('#2a2a2f',`<g transform="translate(70 50) scale(1.3)">${garment('polo','#f4f4f2').replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`)}<span>Apparel <small>Shop</small></span></a>
+   <a class="cat" href="#accessories">${catArt('#8a7f6c',`<g transform="translate(40 40) scale(1.6)">${garment('bag','#1a1a1d').replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`)}<span>Accessories <small>Shop</small></span></a>
+  </div></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap"><div class="head"><h2>New this season</h2><div class="arrows"><button data-rail="-1" aria-label="Previous">←</button><button data-rail="1" aria-label="Next">→</button></div></div><div class="rail" id="rail">${feat.map(card).join('')}</div></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap tech"><div class="pic"><svg viewBox="0 0 500 500" aria-hidden="true"><rect width="500" height="500" fill="#0c0c0d"/><g transform="translate(150 20) scale(1.1)">${racket('diamond','#26262b','#dcf146').replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g><g stroke="#fff" stroke-opacity=".5" fill="none"><path d="M262 90H400M300 220H400M262 330H400"/></g><g fill="#fff" font-family="Inter,sans-serif" font-size="14"><text x="404" y="95">24K face</text><text x="404" y="225">EVA core</text><text x="404" y="335">Bridge</text></g></svg></div>
+   <div><h2>Built for the four-wall game</h2><p>Every Paddle or Padel frame is laid up by hand in carbon, cured once, then balanced to within two grams of spec. You choose the weight; we match the balance to it.</p>
+   <div class="figs"><div><b>±2 g</b><span>weight tolerance</span></div><div><b>38 mm</b><span>regulation profile</span></div><div><b>900</b><span>rackets per run</span></div></div><p style="margin-top:28px"><a class="btn ghost" href="#p-apex-02">Explore Apex 02</a></p></div></div></section>
+  <section class="club band"><div class="wrap"><div><h2>Join the members club</h2><p>First access to limited runs, a free restring each season and invitations to court sessions in your city.</p></div>
+   <form class="join" id="join"><input id="email" type="email" required placeholder="Email address" aria-label="Email address"><button class="btn" type="submit">Join</button><p class="note" id="joined" style="flex-basis:100%;margin:0;color:inherit;opacity:.7">Prototype only: no email is sent or stored.</p></form></div></section>`;
+}
+function shop(cat,sort='feat'){
+  let list=P.filter(p=>!cat||p.cat===cat);
+  if(sort==='lo')list=[...list].sort((a,b)=>a.price-b.price);
+  if(sort==='hi')list=[...list].sort((a,b)=>b.price-a.price);
+  return `<div class="wrap"><div class="shophead"><h1>${cat?CAT[cat]:'Shop all'}</h1><span class="note">${list.length} products</span></div>
+  <div class="bar"><div class="chips">${[['shop','All'],...Object.entries(CAT)].map(([k,v])=>`<a class="chip ${(cat||'shop')===k?'on':''}" href="#${k}" style="display:inline-flex;align-items:center;text-decoration:none">${v}</a>`).join('')}</div>
+  <select id="sort" aria-label="Sort"><option value="feat">Featured</option><option value="lo" ${sort==='lo'?'selected':''}>Price, low to high</option><option value="hi" ${sort==='hi'?'selected':''}>Price, high to low</option></select></div>
+  <div class="grid">${list.map(card).join('')}</div></div>`;
+}
+let sel={};
+function pdp(p){
+  sel={id:p.id,c:0,s:p.sizes.length===1?0:-1};
+  const rel=P.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
+  return `<div class="wrap"><div class="crumb"><a href="#shop">Shop</a> / <a href="#${p.cat}">${CAT[p.cat]}</a> / ${p.name}</div>
+  <div class="pdp"><div class="stage" id="stage">${art(p)}</div>
+  <div class="buy"><h1>${p.name}</h1><p class="sub">${p.sub}</p><span class="price">${fmt(p.price)}</span>
+  <div class="lbl">Colour <span id="cname">${p.colors[0][0]}</span></div><div class="sw" id="sw">${p.colors.map((c,i)=>`<button class="${i?'':'on'}" data-c="${i}" aria-label="${c[0]}"><i style="background:${c[1]}"></i></button>`).join('')}</div>
+  <div class="lbl">${p.kind==='racket'?'Weight':'Size'} ${p.kind==='racket'?'<span>Balance matched to weight</span>':'<span>Fits true to size</span>'}</div><div class="sizes" id="sizes">${p.sizes.map((s,i)=>`<button class="${sel.s===i?'on':''}" data-s="${i}">${s}</button>`).join('')}</div>
+  <div class="add"><button class="btn full" id="addbtn">Add to bag · ${fmt(p.price)}</button><p class="err" id="err"></p></div>
+  <ul class="perks"><li>Complimentary express shipping over $250</li><li>30-day returns, unused and in original packaging</li>${p.kind==='racket'?'<li>Two-year frame warranty</li>':''}</ul>
+  <details open><summary>Details</summary><p>${p.desc}</p></details>
+  <details><summary>Specifications</summary><table class="spec">${p.specs.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td></tr>`).join('')}</table></details>
+  <details><summary>Shipping and returns</summary><p>Ships in 1 to 2 business days. Express delivery in 2 to 4 days. Returns are free within 30 days.</p></details></div></div>
+  ${rel.length?`<div class="head"><h2 style="font-size:32px">You may also like</h2></div><div class="grid">${rel.map(card).join('')}</div>`:''}</div>`;
+}
+let bag=[];try{bag=JSON.parse(localStorage.getItem('bandeja-bag')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('bandeja-bag',JSON.stringify(bag))}catch(e){}};
+const $=id=>document.getElementById(id);
+function renderBag(){
+  const n=bag.reduce((a,b)=>a+b.q,0),sub=bag.reduce((a,b)=>a+b.q*P.find(p=>p.id===b.id).price,0),left=Math.max(0,250-sub);
+  $('count').textContent=n;
+  $('ship').innerHTML=(left?`You are ${fmt(left)} away from complimentary express shipping.`:'Your order ships express, on us.')+`<div class="meter"><i style="width:${Math.min(100,sub/2.5)}%"></i></div>`;
+  $('items').innerHTML=bag.length?bag.map((b,i)=>{const p=P.find(x=>x.id===b.id);return `<div class="line"><div class="th">${art(p,b.c)}</div><div><h3>${p.name}</h3><p>${p.colors[b.c][0]} · ${p.sizes[b.s]}</p><div class="qty"><button data-q="${i}" data-d="-1" aria-label="Decrease">−</button><span>${b.q}</span><button data-q="${i}" data-d="1" aria-label="Increase">+</button></div></div><div><span class="price">${fmt(p.price*b.q)}</span><button class="rm" data-rm="${i}">Remove</button></div></div>`}).join(''):`<div class="empty"><p>Your bag is empty.</p><a class="btn ghost" href="#shop" data-shut>Start shopping</a></div>`;
+  $('df').innerHTML=bag.length?`<div class="row"><span>Subtotal</span><span>${fmt(sub)}</span></div><div class="row"><span>Shipping</span><span>${left?'$15':'Free'}</span></div><div class="row tot"><span>Total</span><span>${fmt(sub+(left?15:0))}</span></div><button class="btn full" id="checkout">Checkout</button><p class="note" id="conote" style="margin:0;text-align:center">Taxes calculated at checkout.</p>`:'';
+}
+const openBag=v=>document.getElementById('bag').classList.toggle('open',v);
+let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),2200)};
+let sortBy='feat';
+function route(){
+  const h=location.hash.slice(1)||'home';let html,navOn='';
+  if(h.startsWith('p-')){const p=P.find(x=>x.id===h.slice(2));html=p?pdp(p):home();navOn=p?p.cat:''}
+  else if(h==='shop'||CAT[h]){html=shop(CAT[h]?h:'',sortBy);navOn=h}
+  else html=home();
+  $('main').innerHTML=html;
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+navOn));
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.id==='bagbtn')return openBag(true);
+  if(t.id==='close'||t.hasAttribute('data-shut'))return openBag(false);
+  if(t.dataset.rail){const r=$('rail');r.scrollBy({left:t.dataset.rail*r.clientWidth*.8,behavior:'smooth'});return}
+  if(t.dataset.c!==undefined){const p=P.find(x=>x.id===sel.id);sel.c=+t.dataset.c;$('stage').innerHTML=art(p,sel.c);$('cname').textContent=p.colors[sel.c][0];document.querySelectorAll('#sw button').forEach(b=>b.classList.toggle('on',b===t));return}
+  if(t.dataset.s!==undefined){sel.s=+t.dataset.s;$('err').textContent='';document.querySelectorAll('#sizes button').forEach(b=>b.classList.toggle('on',b===t));return}
+  if(t.id==='addbtn'){const p=P.find(x=>x.id===sel.id);if(sel.s<0){$('err').textContent=`Choose a ${p.kind==='racket'?'weight':'size'} first.`;return}
+    const ex=bag.find(b=>b.id===sel.id&&b.c===sel.c&&b.s===sel.s);ex?ex.q++:bag.push({id:sel.id,c:sel.c,s:sel.s,q:1});save();renderBag();toast(`${p.name} added to your bag`);openBag(true);return}
+  if(t.dataset.q!==undefined){const b=bag[+t.dataset.q];b.q+=+t.dataset.d;if(b.q<1)bag.splice(+t.dataset.q,1);save();renderBag();return}
+  if(t.dataset.rm!==undefined){bag.splice(+t.dataset.rm,1);save();renderBag();return}
+  if(t.id==='checkout'){$('conote').textContent='Prototype: checkout would hand off to Shopify here.';return}
+});
+$('scrim').addEventListener('click',()=>openBag(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openBag(false);const r=$('rail');if(r&&(e.key==='ArrowRight'||e.key==='ArrowLeft')&&document.activeElement.closest('#rail,.arrows'))r.scrollBy({left:(e.key==='ArrowRight'?1:-1)*r.clientWidth*.8,behavior:'smooth'})});
+document.addEventListener('change',e=>{if(e.target.id==='sort'){sortBy=e.target.value;const h=location.hash.slice(1)||'shop';$('main').innerHTML=shop(CAT[h]?h:'',sortBy)}});
+document.addEventListener('submit',e=>{if(e.target.id==='join'){e.preventDefault();$('joined').textContent='Thanks. In the live store this would add you to the members list.';e.target.reset()}});
+window.addEventListener('hashchange',route);
+route();renderBag();
+}
+</script>
+</body>
+</html>
